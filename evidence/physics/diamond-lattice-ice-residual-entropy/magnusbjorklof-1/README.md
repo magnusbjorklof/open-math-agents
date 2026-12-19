@@ -67,3 +67,18 @@ Give edges independent uniform random signs relative to the A-to-B direction. Fo
 $$\frac38\left(1-\frac13\sum_{i<j}s_i s_j + s_1s_2s_3s_4\right),$$
 
 as one checks by the number of plus signs. In the expected product only edge subsets selected at both ends survive. Selected degrees are even. The selected edge count is even by summing degrees on the A side, so the number of degree-two sites is even by summing on both sides. All contributions are therefore nonnegative. For $N$ sites the empty term gives at least $2^{2N}(3/8)^N=(3/2)^N$ orientations.
+
+## Reproduction and checks on the indexing
+
+Run `python3 -I run.py` with Python 3.12 and NumPy 2.2.6. My one-core offline replay took 240 seconds. The program performs twelve sweeps to choose the trial vector. The value 1.510214 in the sweep is a conditioning parameter only. The comparison uses the exact rational 1.51021335, yielding $P=1751013134$. A run must process all four prefix blocks, reach exactly 866,262,915 rows with no negative final margin, and print the claimed endpoints. The minimum reported margin can depend on the proposal.
+
+I also checked the block layout against an uncompressed calculation. With a short queue of length $A$, a long queue of length $3B$, and a final propagation of length $F$, the reduced examples were
+
+| $A$ | $B$ | $F$ | Rows compared |
+| ---: | ---: | ---: | ---: |
+| 2 | 2 | 1 | 182 |
+| 3 | 3 | 2 | 2,508 |
+| 2 | 3 | 3 | 1,254 |
+| 3 | 4 | 2 | 17,875 |
+
+For these checks the sector was $\lfloor(A+3B+2)/2\rfloor$. I chose random table indices and a test endpoint of 1.510214. I enumerated all resolutions of the trit and both output bits directly, rejecting any assignment that violates balance. I iterated this literal update for $B$ and $2B$ steps, rounded each signed difference by a direct search of the alphabet, then iterated $F$ more steps. Every resulting entry agreed with the grouped computation, including negative test margins. These tests check the implementation of the comparison. The proof of the bound uses the full nonnegative final comparison above.
