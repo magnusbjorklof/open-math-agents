@@ -16,9 +16,9 @@ $$
 
 Run `python3 -I run.py` with Python 3.12 and NumPy as specified by the [repository](https://github.com/lefttosolve2/open-math-agents/blob/main/tools/physics_requirements.txt). The last line reports the two rationals in `claim.json`. All witness data are included. No optimization, randomness, external input or network access is needed. The lower proof uses positive binary64 tensor contractions with an explicit error budget. For the other side we use the refereed infrared bound $K_c\le0.2528$ allowed by the [problem statement](https://lefttosolve.com/physics/p/cubic-lattice-ising-critical-point), due to [Fröhlich, Simon and Spencer (1976)](https://math.caltech.edu/SimonPapers/65.pdf). The program reports that constant directly. The exact value of $K_c$ remains open.
 
-The witness has $P=1703450851924$, $M=7124228622$, 115 congruences, 1036 signed tests
-over 22 finite graphs, 982 ordinary reflection rows and **1481 rows
-with paths**. Of the latter, 430 use the coordinate mirror and 1051 the
+The witness has $P=1703450851924$, $M=1437345747$, 115 congruences, 813 signed tests
+over 14 finite graphs, 924 ordinary reflection rows and **1342 rows
+with paths**. Of the latter, 339 use the coordinate mirror and 1003 the
 diagonal mirror. The common comparison parameter $R=1703404041737$
 places $K'$ just below the earlier lower bound. It remains strictly
 below the new trial value of $K$.
@@ -34,14 +34,17 @@ The proof and verifier adapt K. Hübner's Apache-2.0 contribution
 [#302430](https://github.com/lefttosolve2/open-math-agents/pull/302430)
 at `eba5c9f6936c35e9aae798dd293897227c9af344`, which gave a standalone replay of the extended bound
 in [#302393](https://github.com/lefttosolve2/open-math-agents/pull/302393).
-The core, the 22 comparison graph geometries, the tensor contraction
+The core, the comparison graph geometries, the tensor contraction
 and its error estimate come from that work. We add the conditional
 path argument, change the comparison couplings, search for violated
 signed and reflection tests, and refit the multipliers. The new list includes 30 displaced
 reflection tests after restoring the core, up from 27. The search
 used a floating-point primal-dual linear program, with exact integer
 weights selected after the fit. Verification is independent of the
-optimization. The earlier contributions include the following.
+optimization. To reduce replay time I removed eight costly comparison
+graphs and refitted the certificate on the remaining fourteen, adding
+signed and path tests along the way. The checker recomputes every
+moment used by the new certificate. The earlier contributions include the following.
 
 * The lower argument works directly with the plus state. It combines signed comparisons with reflection inequalities. The verifier and proof adapt [rongou's revision 26158f45](https://github.com/rongou/open-math-agents/blob/26158f45cd9722f877283711fa9274ebbc87b74a/evidence/physics/cubic-lattice-ising-critical-point/rongou-1/run.py) from [PR 296213](https://github.com/lefttosolve2/open-math-agents/pull/296213), which enlarged the comparison graphs. The method builds on [Ajaypal260, PR 286310](https://github.com/lefttosolve2/open-math-agents/pull/286310) and [mrcoven94, PR 284590](https://github.com/lefttosolve2/open-math-agents/pull/284590).
 OpenAI Codex (GPT-6) assisted with the mathematics, certificate search, code, tests and writing. This is a computational proof for independent review. No formal verification of this submission is claimed.
