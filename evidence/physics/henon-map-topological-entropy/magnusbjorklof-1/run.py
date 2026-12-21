@@ -27,7 +27,8 @@ Part L, lower bound h >= l (README part L, sections L1-L4), in lower_bound()
 Adapted by magnusbjorklof under Apache-2.0 from detochenko #314132
 at 78c1b61e9ff6461e9badff3855b653d2fc48e825, based on the methods and proof
 of vladimir23904-afk #307077 (004b8da9) and the earlier cells of detochenko.
-New in part U: project orbit tails to a quadratic, intersect overlapping
+New in part U: use candidate critical flags to initialize the radius search,
+ project orbit tails to a quadratic, intersect overlapping
 word boxes, keep longer contexts near the fold, and refine extreme pieces.
 Part L is the prior covering proof and program.
 """
@@ -280,6 +281,21 @@ def emin(idx, val, N):
 # ---------------------------------------------------------------------------------------------------------------------
 # Step 3: the multiplicity certificate (README sections 3 and 4)
 
+# Candidate flags from a previous search. Only verify() and radius()
+# certify them, including the cost of each flagged state.
+FLAGS = """
+c-rmVJ&v0|7ywWsB2lDpyB(2o5ZvV)xk#YcV?^2_7qM~yU%^p|ZBn4EC@d!HHP{fd@n3dhvF}wD8ZgWZ_BYrw-(&&+0000000000
+00000000000000000000000000000000000000000000000000000000000005A^qY`Rnn000000000000000000000000000000
+000000000000000000000000000000000000MHW`Q5f{=ue;?TeCw9354=tGsatxb-bZ5^uG{>@?wqH?mwQ`6XsV^$oy4+JD(T!Y
+X$U`uPj%Y4Q?d|>rgUgtHa1&AwSN624|*d2j6!lstW$48kR#)wY#W%odx|vr@k|?soDf2#O@NY=`-kctF0S%T)N)|h&_+`~`Z3h&
+$iwxUziN$SqqqtH00000000000000+=<{MXpSuiI-kI8+*7+)HCWB8yR;SIJ>?GWUX)}vE4vRW50R{k$w_7r3y1$;vzNnd5oceBs
+e`~kGz~E%?)!oq6hry}zi@{KM_^{y(EA=`6004k1l6&mLq+KhsT>oTIw4I_juusw~;~FiadHY+(;b!=L#@XG>PTr+?@_XOyBh@)~
+!-oU=45bw4rHttOX(Db8HkietTixBI@@Ks!dcN297WAKgT<)6a&vkeAuXtTJsv@Z_0002~mt!-k6umL!{iL5;r9Vim+u`MQ2>HIB
+{4MSO)j#f!QIiugDL&c^y7Tic|K^ID=Ay?{Z*-&`e|_wy#dD8ZE^>Qhi&V2Cvq0Wn*u>{p`osf(mk^CB$sGUy000000000000000
+00000a20+7J?0S-
+"""
+
+
 class Certificate:
     def __init__(self, U, V, I0, I1):
         self.U, self.V, self.I0, self.I1, self.N = U, V, I0, I1, len(I0)
@@ -338,9 +354,12 @@ class Certificate:
     def search(self):
         """find slopes, critical states and radii v (no rigour here): push v up until the inequalities of verify() hold"""
         N, slack = self.N, 1.0005
-        self.choose_slopes(np.zeros(N, bool))
+        import base64, zlib
+        raw = zlib.decompress(base64.b85decode("".join(FLAGS.split())))
+        assert N == 1344615
+        self.choose_slopes(np.unpackbits(np.frombuffer(raw, np.uint8))[:N].astype(bool))
         v = self.real_diameter() * slack + 1e-9
-        for outer in range(400):
+        for outer in range(5):
             tau, sig, changed = np.zeros(N), np.zeros(N), False
             for _ in range(400):
                 nt, ns = self.sweep(v, tau, sig)
@@ -361,8 +380,6 @@ class Certificate:
                 self.v = v
                 return outer
             self.choose_slopes(crit)
-            if outer%10==0:
-                log("search progress",outer,crit.sum(),v.max())
         raise SystemExit("search did not stop")
 
     def verify(self):

@@ -32,6 +32,17 @@ periodic points. Part L independently supplies the lower bound.
 It checks whatever covering sets the program actually reconstructs,
 with a small margin between the reference run and the claim.
 
+### Replaying the upper certificate
+
+To save time, the program starts the radius search with 16,565 candidate
+critical states from the original run. The Base85 string `FLAGS` is a
+zlib-compressed bit vector, most significant bit first, in refined graph
+order. It contains no orbit bounds or spectral estimates. The program
+rebuilds the graph and computes slopes and radii on that graph. It then
+checks the multiplicity inequalities from scratch, starting from the
+trivial bounds, and charges weight two for every critical state in the
+integer matrix test. The search output alone establishes no bound.
+
 ### Attribution
 
 The proof and program adapt Apache-2.0 contributions by
