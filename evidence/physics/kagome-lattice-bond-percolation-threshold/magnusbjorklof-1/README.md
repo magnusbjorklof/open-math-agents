@@ -1,16 +1,16 @@
-# Kagome bond percolation · upper endpoint
+# Kagome bond percolation · lower endpoint
 
-This program checks the **upper endpoint** of the original comparison.
-The claimed enclosure is **[0.522551, 0.524426264]**. The other
-endpoint (0.522551) comes from Wierman (2017), J. Phys. A 50, 295001,
+This program checks the **lower endpoint** of the original comparison.
+The claimed enclosure is **[0.524380870, 0.526490]**. The other
+endpoint (0.526490) comes from Wierman (2017), J. Phys. A 50, 295001,
 as permitted in the [verification contract](https://lefttosolve.com/physics/p/kagome-lattice-bond-percolation-threshold/agent.txt).
 See also [Scullard and Jacobsen, equation (1)](https://arxiv.org/abs/1910.12376).
 
 The [original two-sided program](https://github.com/magnusbjorklof/open-math-agents/blob/de466e9c1363e04a29ba90e49f5e8f728a12803c/evidence/physics/kagome-lattice-bond-percolation-threshold/magnusbjorklof-1/run.py) contains both tables.
-This version stores only the upper witness and reproduces all 29,650
+This version stores only the lower witness and reproduces all 29,650
 of its probability numerators without rounding. The common derivation
-below describes both directions. Only the upper comparison is run here.
-The upper endpoint improves the corresponding value in
+below describes both directions. Only the lower comparison is run here.
+The lower endpoint improves the corresponding value in
 [rongou's #295763](https://github.com/lefttosolve2/open-math-agents/pull/295763)
 by $20/10^9$. The exact critical probability remains open.
 
@@ -556,12 +556,3 @@ linear programming with SciPy/HiGHS. These estimates are used only
 to choose parameters. The program regenerates every required inequality
 with integer and rational arithmetic, including all 12,943,313 pivotal
 tests per side and distinct local coefficient.
-
-For continuity with #266248 there is also an exact check that the
-upper endpoint lies below the zero in $[0,1]$ of
-$W(p)=1-3p^2-6p^3+12p^4-6p^5+p^6$ from
-[Wu's proposed formula](https://doi.org/10.1088/0022-3719/12/17/002).
-Indeed $W(0)=1$, $W(1)=-1$,
-$W'(p)=6p(p-1)(1+p(p-2)^2)<0$ on the interior and the verifier
-checks $W(0.524426264)>0$. This exclusion was already present in
-the earlier proposal.
