@@ -1,83 +1,32 @@
-# A spin-adapted ten-site gate for the Shastry–Sutherland transition
+# Shastry–Sutherland upper endpoint
 
-For the spin-half model with dimer exchange one, I obtain the enclosure
+This standalone derivative of [the original two-sided program](https://github.com/magnusbjorklof/open-math-agents/blob/25d90632566f1b3fbb2215d49b5233fb29e8cfaf/evidence/physics/shastry-sutherland-dimer-phase-boundary/magnusbjorklof-1/run.py)
+retains the ten-spin gate. The strip reflector parameters are rounded
+more coarsely. Each integer proposal is rounded to the nearest multiple
+of seven. A stable permutation groups similar entries for lossless
+compression of the resulting quotients. The stored tags affect ordering
+only. All gate data remain unchanged. The verifier
+uses these new proposals to construct and certify a new state from scratch.
+This version certifies [0.5, 0.67997747461]. Its rounded strip gives a weaker upper bound than the original 0.6799099.
+Run `python -I run.py` in the physics image.
 
-$$\boxed{0.65227935 \le g_d \le 0.6799099}.$$
+## Independent lower endpoint
 
-This narrows the proposed interval $[0.65227910,0.67992154]$ of
-[treybeathard-jpg, #301450](https://github.com/lefttosolve2/open-math-agents/pull/301450)
-at both ends. The exact transition remains unknown. The two bounds
-test different witnesses, a positive operator on nine dimers and an
-infinite strip state with gates between strips.
-
-The main change is to allow a real rotation of each total-spin
-multiplicity space on the ten sites of the last gate. These rotations
-give 8,272 independent skew coordinates. I optimized them together,
-then rounded the resulting Cayley parameters. A decomposition by
-magnetic charge cuts the cost of the largest contractions. On the lower
-side I changed the coupling and the diagonal reserve in the integer
-residual test. The six-dimer shift, strip tensors and first two layers
-of gates are retained. The analysis below incorporates the arguments of
-[rongou, #296541](https://github.com/lefttosolve2/open-math-agents/pull/296541)
-and #301450, with the changes detailed here.
-
-Run `python -I run.py` in the project image. The last line is the
-interval in rational form. The program regenerates the operator
-inequalities and the energy enclosure from the witnesses. The endpoint
-tests use exact rational comparisons. The numerical search and
-the quality of the proposed factorizations play no role in acceptance.
+At coupling 1/2, assign each dimer half to each of its two triangles.
+Each triangle Hamiltonian is half the sum of the three pairwise spin
+products. Its minimum is (3/4 − 3·3/4)/4 = −3/8 by addition of
+three spin halves. The singlet product attains this bound simultaneously
+on every triangle, with one triangle per site.
 
 ## Reduction to two tests
 
 Put $P=(I+\mathrm{swap})/2$ on a dimer. This projects onto its triplet, and the exchange is $P-3I/4$. The two edges from either remaining corner in the dimer square to the base give the interaction of that corner's spin with the **total** base spin. This triangle interaction annihilates the singlet on its base. Every nearest-neighbour edge belongs to exactly one such triangle. Consequently the product of singlets has energy $-3/8$ per spin for all $g$ and is a ground state at zero. The ground energy density is concave as a limit of infima of affine functions. Its equality set with $-3/8$ is an interval containing zero.
 
-I prove positivity after subtraction of the dimer energy at $a=0.65227935$ and exhibit a periodic state of strictly smaller energy at $b=0.6799099$. One can use boxes or compatible square tori with side divisible by 12. Boundary bonds have bounded norm and their number is of order the perimeter, so the same inequalities hold in the thermodynamic limit.
+One can use boxes or compatible square tori with side divisible by 12. Boundary bonds have bounded norm and their number is of order the perimeter, so the same inequalities hold in the thermodynamic limit.
 
 ### Two coordinate systems
 
 The partner of $(x,y)$ is $(x+(-1)^y,y+(-1)^x)$. In dimer coordinates $(u,v)$ the square starts at $(u+v,u-v)$, and endpoint $s=0,1$ adds $(s,(s+u+v)\bmod 2)$. On even $u+v$ take the two triangles pointing along $v$, on odd $u+v$ those along $u$. The apex is endpoint 0 of the next dimer in the positive direction or endpoint 1 in the negative direction. Substitution gives the partner rule above and unit-length sides to the apex. `geometry` checks the cell and the symmetry generators.
-
-## Lower bound from nine dimers
-
-Index $0\le u,v\le2$ by $i=u+3v$. Write $D$ for the sum of the nine $P$'s and $T$ for the twelve internal triangles. Let $X$ reflect $u$ about 1 and $Y$ reflect $v$ about 1. They exchange endpoints on even and odd dimers respectively. The glide $Z(u,v)=(1+v,u)$ preserves the endpoint index. These are lattice symmetries, as are translations of even coordinate sum. In site coordinates the reflections about zero and the glide are $(1-y,1-x)$, $(y,x)$ and $(x+1,2-y)$.
-
-Use a spin scalar $B$ on the first two rows, averaged with its $X$ image. With images denoted by parentheses, the target is
-
-$$ C=T+\frac{2}{3a}D+B+Y(B)-Z(B)-XZ(B) \succeq 0. $$
-
-The first two rows map inside the patch under $Z$. The cyclic extension to the spectator row in the code just completes a permutation. Since $YZ=ZX$ on the support, both $X$ and $Y$ preserve $C$. Average over the space group on the torus. The four shifts cancel, and the group is transitive on dimers and on triangles. Indeed translations move the base within its parity class, the glide exchanges classes and reflection reverses a direction. For $m$ dimers and $2m$ triangles the resulting coefficients are $6/(am)$ per projector and $6/m$ per triangle. Multiplication by $am/6$ gives $H(a)+3m I/4$. Thus a single positive patch supplies the whole decomposition.
-
-### The exact operator encoded by SHIFT
-
-The local basis is the singlet $(01-10)/\sqrt2$ and the triplet $00,(01+10)/\sqrt2,11$. Mark the triplet dimers and couple their spin ones successively in index order. `fusion` enumerates the possible intermediate spins by the triangle rule, starting at zero. At each final spin put a real symmetric matrix on the path multiplicities, the same matrix at every magnetic weight. This defines a scalar by the spin addition rule. The data encode upper triangles in units of $2^{-20}$. A pair is stored when its two occupation sets in sorted order precede or equal their reflected pair lexicographically. Other entries start at zero before the reflection average. The vacuum row and column vanish. This property persists under reflection and all four embeddings.
-
-`couple` gives signed squares of the Clebsch–Gordan coefficients for $j\otimes1$. The signs fix a common phase for each entire multiplet. For example, at highest total weight the first nonzero coefficient in descending old weight has sign $+,-,+$ for $j+1,j,j-1$ respectively. The formulas can be checked by annihilation at the top and lowering with coefficient $\sqrt{(j+m)(j-m+1)}$ on the old spin and the analogous coefficient on spin one. For a given bit string the partial magnetic weights are fixed. The integers in `transform` multiply these signed squares together with the local basis factors. Numerators use at most $64\cdot132^6<2^{63}$ in absolute value. Integer square root after scaling produces entries truncated toward zero on the $1/U$ grid, $U=2^{45}$.
-
-For a weight space of dimension at most 924 the orthogonal basis change has operator error at most $u=924/U$. The exact multiplicity matrix has norm at most 64 by the checked row sums. Both matrix products in `lowmul` have entry error below $3/U$. Symmetrizing under transpose, complement at zero weight and reflection costs at most another $3/U$ per entry. Complement at other weights implements a spin half turn up to a constant sign per weight. These averages and permutations preserve or decrease the norm bound. Hence one table has operator error at most
-
-$$ e_B=64(2+u)u+3u(1+u)+3u+3u. $$
-
-For `lowmul` the inputs have modulus at most $6U$. Split into three base-$2^{15}$ digits with a signed high digit. Each convolution coefficient has absolute product sum at most $3\cdot924\cdot36\cdot2^{30}<2^{47}$. Binary64 dots are exact on these integers. The high coefficient shifts left by 15, the next stays integral, and three lower coefficients each lose less than one unit by flooring. Recombination fits signed 64 bits. In the patch assembly each of four shifts has at most eight target contributions of size at most $4U$ per orbit. The 24 edge and nine dimer swaps, diagonal constant, orbit multiplier at most eight and vacuum term together with those shifts still use less than $2^{58}$ per entry.
-
-### Sectors and exact Gram residuals
-
-Every irreducible spin of the 18 spins has integer spin and contains weight zero. It suffices to treat the 48,620 strings of weight zero for the **exact** scalar. Round the projector coefficient down to an even multiple of $1/U$. This only decreases the operator. The all-singlet vector remains an exact zero mode, so add its normalized projector for the test. It has amplitude modulus $1/\sqrt{512}$ wherever nonzero. The signs for $X,Y$ and bit complement are $-,+,-$ because they flip five, four and nine singlets respectively. This is character 5.
-
-These commuting involutions split the space into eight sectors. In a character take the orbit sum with the indicated signs and discard an orbit if a stabilizer has negative sign. The remaining sums are orthogonal and span by character projection. The rounded tables obey these symmetries exactly. Thus the congruence is obtained from representative rows by accumulating signed destination weights and multiplying by the source orbit size. Each basis change has squared norm at most eight. The exact congruence differs from the computed one by at most $32 e_B<1.16\cdot10^{-7}$, allowing for all four shifts and the spectator identities.
-
-For the resulting symmetric integer matrix $M$ (units $1/U$), `positive` checks $|M_{ij}|\le 2^h$, $53\le h\le54$. It uses floating point to propose a lower triangular $L$ on a $2^{-39}$ grid. It certifies the residual for
-
-$$ 2^{54}\big(2^{-h}M-3\cdot2^{-30}I-LL^\mathsf{T}\big). $$
-
-Each panel of at most 224 columns is processed below and including its diagonal block. Subtract the previous columns' Gram contribution, subtract $3\cdot2^{24}$ on the diagonal in these units, propose the panel and subtract its Gram contribution. Later columns have no contribution there. The freed off-diagonal blocks store the two integer digits of earlier panels. Accuracy of the proposed Cholesky factors and inverses plays no role.
-
-Write $L=2^{-19}A+2^{-39}B'$ with each digit bounded by $2^{19}$. In residual units the three terms are $2^{16}AA^\mathsf T$, $2^{-4}(AB'^\mathsf T+B'A^\mathsf T)$ and $2^{-24}B'B'^\mathsf T$. Even for the sum of the digits used to obtain the cross term, every partial integer dot has absolute product sum at most $6800\cdot2^{40}<2^{53}$. The high dot is checked within $2^{40}$ before its left shift. The two smaller terms and both calls fit signed 64-bit arithmetic. Each call loses less than two units from the two floors. Counting both calls, `positive` adds $4n$ to the maximum absolute row sum of the computed residual, including transposed off-diagonal rectangles. It requires a result below $2^{25}$.
-
-By symmetry this bounds the operator norm of the residual. Discarding the positive Gram matrix gives
-
-$$ \lambda_{\min}(M/U) \ge 2^{h-45-30} \ge 2^{-22} > 32 e_B . $$
-
-This covers the entire error in the shifts. Removing the lift on the known kernel and restoring the projector coefficient proves the patch inequality.
 
 ## Upper bound from a periodic state
 
@@ -355,12 +304,7 @@ Sum centers and radii for dimer and square bonds separately, multiplying by $3/(
 
 ## Search and reproducibility
 
-I estimated the permissible shift in $2/(3a)$ by treating the sum of
-triplet projectors as a generalized eigenvalue weight in each character
-sector. The smallest estimate occurred in sector 5. This only guided
-the choice of $a$. The program checks all eight integer residuals again.
-
-For the other endpoint I held the strips and layers one and two fixed.
+For the original rotation optimization I held the strips and layers one and two fixed.
 I extracted the sixteen reduced inputs including the action of the old
 gate and optimized a further rotation on the output. The objective was
 the sum of the signed bond traces, with weight $g$ on the square bonds
@@ -372,7 +316,7 @@ Cayley map and rounded the result. The certificate constructs the final
 gate directly. It needs no optimization library, precomputed densities
 or assumptions about convergence.
 
-The four literals in the program encode compressed data as blocks of
+The three literals in the program encode compressed data as blocks of
 60 base-93 digits per 49 bytes. Four leading bytes encode the length.
 The two first-layer gates are explicit constants. The eight-spin gates
 use the original permutation list and signed bit planes. The new
